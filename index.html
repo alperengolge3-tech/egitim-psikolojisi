@@ -6,9 +6,9 @@
     <title>Eğitim Psikolojisi - Ders Notları</title>
     <style>
         :root {
-            --primary: #3498db; /* Mavi ton */
-            --secondary: #2c3e50; /* Koyu Lacivert */
-            --accent: #e74c3c; /* Vurgu Kırmızısı */
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
             --light: #ecf0f1;
         }
         body {
@@ -19,26 +19,35 @@
             color: #333;
             line-height: 1.6;
         }
-        /* Header ve Navigasyon */
+        
+        /* Header */
         header {
             background-color: var(--secondary);
             color: white;
-            padding: 40px 20px;
+            padding: 30px 20px;
             text-align: center;
         }
-        header h1 { margin: 0; font-size: 2.5rem; }
-        header p { font-size: 1.1rem; opacity: 0.8; }
+        header h1 { margin: 0; font-size: 2rem; }
+        header p { font-size: 1rem; opacity: 0.8; }
         
+        /* Mobil Uyumlu Navigasyon */
         nav {
             background-color: #34495e;
             position: sticky;
             top: 0;
             z-index: 1000;
-            text-align: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
         nav a {
-            display: inline-block;
+            display: block;
             color: white;
             text-decoration: none;
             padding: 15px 20px;
@@ -47,32 +56,45 @@
         }
         nav a:hover { background-color: var(--primary); }
 
+        /* Hamburger Menü İkonu (Başlangıçta gizli) */
+        .menu-icon {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: white;
+            padding: 10px 20px;
+            width: 100%;
+            text-align: right;
+            background-color: #2c3e50;
+        }
+
         /* İçerik Alanı */
         .container {
             max-width: 1000px;
-            margin: 30px auto;
-            padding: 0 20px;
+            margin: 20px auto;
+            padding: 0 15px;
         }
         
         .konu-blogu {
             background: white;
-            padding: 30px;
-            margin-bottom: 30px;
+            padding: 25px;
+            margin-bottom: 25px;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             border-left: 6px solid var(--primary);
+            scroll-margin-top: 70px; /* Linke tıklayınca başlık menünün altında kalmasın diye */
         }
         
-        h2 { color: var(--secondary); border-bottom: 2px solid var(--light); padding-bottom: 10px; }
-        h3 { color: var(--primary); margin-top: 25px; }
+        h2 { color: var(--secondary); border-bottom: 2px solid var(--light); padding-bottom: 10px; font-size: 1.5rem; }
+        h3 { color: var(--primary); margin-top: 20px; font-size: 1.2rem; }
         
-        /* Özellikli Kutular */
         .definition-box {
             background-color: #e8f6f3;
             border-left: 4px solid #1abc9c;
             padding: 15px;
             margin: 15px 0;
             font-style: italic;
+            font-size: 0.95rem;
         }
         .important-box {
             background-color: #fdedec;
@@ -81,17 +103,13 @@
             margin: 15px 0;
         }
 
-        /* Tablo Tasarımı */
         table {
             width: 100%;
             border-collapse: collapse;
             margin: 20px 0;
+            font-size: 0.9rem;
         }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            text-align: left;
-        }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
         th { background-color: var(--secondary); color: white; }
         tr:nth-child(even) { background-color: #f2f2f2; }
 
@@ -100,12 +118,35 @@
             padding: 20px;
             background-color: var(--secondary);
             color: white;
-            margin-top: 50px;
+            margin-top: 40px;
+            font-size: 0.9rem;
         }
-        
-        /* Responsive */
+
+        /* MOBİL CİHAZ AYARLARI (Ekran 768px'den küçükse) */
         @media (max-width: 768px) {
-            nav a { display: block; border-bottom: 1px solid #46637f; }
+            .menu-icon {
+                display: block; /* İkonu göster */
+            }
+            
+            .nav-container {
+                display: none; /* Linkleri gizle */
+                flex-direction: column; /* Alt alta diz */
+                width: 100%;
+            }
+
+            .nav-container.active {
+                display: flex; /* Menü açılınca göster */
+            }
+
+            nav a {
+                width: 100%; /* Linkler tam genişlik olsun */
+                text-align: center;
+                border-bottom: 1px solid #3e5871;
+                padding: 12px;
+            }
+            
+            /* Tabloların mobilde taşmasını engelle */
+            table { display: block; overflow-x: auto; white-space: nowrap; }
         }
     </style>
 </head>
@@ -113,48 +154,54 @@
 
     <header>
         <h1>EĞİTİM PSİKOLOJİSİ</h1>
-        <p>Gelişim, Öğrenme Kuramları ve Eğitim Süreçleri</p>
+        <p>Gelişim, Öğrenme Kuramları ve Süreçler</p>
     </header>
 
     <nav>
-        <a href="#giris">Giriş & Yöntem</a>
-        <a href="#fiziksel">Fiziksel Gelişim</a>
-        <a href="#bilissel">Bilişsel (Piaget/Vygotsky)</a>
-        <a href="#kisilik">Kişilik (Freud/Erikson)</a>
-        <a href="#ahlak">Ahlak (Kohlberg)</a>
+        <div class="menu-icon" onclick="toggleMenu()">
+            ☰ Menü
+        </div>
+        
+        <div class="nav-container" id="navLinks">
+            <a href="#giris" onclick="toggleMenu()">Giriş & Yöntem</a>
+            <a href="#fiziksel" onclick="toggleMenu()">Fiziksel Gelişim</a>
+            <a href="#bilissel" onclick="toggleMenu()">Bilişsel Gelişim</a>
+            <a href="#kisilik" onclick="toggleMenu()">Kişilik Gelişimi</a>
+            <a href="#ahlak" onclick="toggleMenu()">Ahlak Gelişimi</a>
+        </div>
     </nav>
 
     <div class="container">
 
         <div id="giris" class="konu-blogu">
             <h2>1. Eğitim Psikolojisine Giriş</h2>
-            <p>Eğitim psikolojisi, öğrencileri ve öğrenme ortamlarını anlamlandırma sürecine odaklanan bir çalışma alanıdır.</p>
+            [cite_start]<p>Eğitim psikolojisi, öğrencileri ve öğrenme ortamlarını anlamlandırma sürecine odaklanan bir çalışma alanıdır[cite: 473].</p>
             
             <div class="definition-box">
-                <strong>Psikolojinin Amaçları:</strong> Betimleme, Açıklama, Yordama (Tahmin) ve Kontrol.
+                [cite_start]<strong>Psikolojinin Amaçları:</strong> Betimleme, Açıklama, Yordama (Tahmin) ve Kontrol[cite: 533].
             </div>
 
             <h3>Bilgi Toplama Yöntemleri</h3>
             <ul>
-                <li><strong>Betimsel Yöntemler:</strong> Gözlem (Doğal/Sistematik), Görüşme, Testler, Anketler, Vaka İncelemesi.</li>
-                <li><strong>Deneysel Yöntemler:</strong> Deney ve kontrol grupları ile neden-sonuç ilişkisi incelenir.</li>
-                <li><strong>Korelasyonel Yöntemler:</strong> İki değişken arasındaki ilişkinin gücünü belirler (Örn: Ders çalışma süresi ile başarı).</li>
+                [cite_start]<li><strong>Betimsel Yöntemler:</strong> Gözlem (Doğal/Sistematik), Görüşme, Testler, Anketler, Vaka İncelemesi [cite: 541-547].</li>
+                [cite_start]<li><strong>Deneysel Yöntemler:</strong> Deney ve kontrol grupları ile neden-sonuç ilişkisi incelenir[cite: 607].</li>
+                [cite_start]<li><strong>Korelasyonel Yöntemler:</strong> İki değişken arasındaki ilişkiyi belirler[cite: 612].</li>
             </ul>
         </div>
 
         <div id="fiziksel" class="konu-blogu">
             <h2>2. Gelişim Temelleri</h2>
-            <p>Gelişim; büyüme, olgunlaşma ve öğrenmenin etkileşimi ile yaşam boyu süren değişimlerdir.</p>
+            [cite_start]<p>Gelişim; büyüme, olgunlaşma ve öğrenmenin etkileşimi ile yaşam boyu süren değişimlerdir[cite: 210].</p>
             
             <div class="important-box">
-                <strong>Formül:</strong> Gelişim = Büyüme + Olgunlaşma + Öğrenme
+                [cite_start]<strong>Formül:</strong> Gelişim = Büyüme + Olgunlaşma + Öğrenme [cite: 221-227]
             </div>
 
             <h3>Temel Kavramlar</h3>
             <ul>
-                <li><strong>Büyüme:</strong> Fiziksel yapıda görülen nicel (boy, kilo) artışlardır.</li>
-                <li><strong>Olgunlaşma:</strong> Organların kendinden beklenen işi yapabilecek düzeye gelmesidir (Örn: Kasların kalemi tutabilecek güce erişmesi).</li>
-                <li><strong>Öğrenme:</strong> Yaşantı yoluyla davranışta meydana gelen kalıcı izli değişikliktir.</li>
+                [cite_start]<li><strong>Büyüme:</strong> Fiziksel yapıda görülen nicel (boy, kilo) artışlardır[cite: 195].</li>
+                [cite_start]<li><strong>Olgunlaşma:</strong> Organların kendinden beklenen işi yapabilecek düzeye gelmesidir[cite: 197].</li>
+                [cite_start]<li><strong>Öğrenme:</strong> Yaşantı yoluyla davranışta meydana gelen kalıcı izli değişikliktir[cite: 203].</li>
             </ul>
         </div>
 
@@ -162,14 +209,14 @@
             <h2>3. Bilişsel Gelişim (Piaget & Vygotsky)</h2>
             
             <h3>A. Jean Piaget'nin Bilişsel Gelişim Kuramı</h3>
-            <p>Çocuklar dünyayı anlamak için pasif alıcılar değil, aktif kaşiflerdir. Temel kavramlar şunlardır:</p>
+            [cite_start]<p>Çocuklar dünyayı anlamak için pasif alıcılar değil, aktif kaşiflerdir[cite: 895]. Temel kavramlar:</p>
             <ul>
-                <li><strong>Şema:</strong> Bilginin yerleştirildiği zihinsel çerçevedir.</li>
-                <li><strong>Özümleme (Asimilasyon):</strong> Yeni bilgiyi var olan şema ile açıklamak (Örn: Kediyi görünce "köpek" demesi).</li>
-                <li><strong>Uyumsama (Akomodasyon):</strong> Mevcut şemayı yeni bilgiye göre değiştirmek.</li>
+                [cite_start]<li><strong>Şema:</strong> Bilginin yerleştirildiği zihinsel çerçevedir[cite: 910].</li>
+                [cite_start]<li><strong>Özümleme (Asimilasyon):</strong> Yeni bilgiyi var olan şema ile açıklamak[cite: 922].</li>
+                [cite_start]<li><strong>Uyumsama (Akomodasyon):</strong> Mevcut şemayı yeni bilgiye göre değiştirmek[cite: 927].</li>
             </ul>
 
-            <h4>Piaget'nin Gelişim Dönemleri</h4>
+            [cite_start]<h4>Piaget'nin Gelişim Dönemleri [cite: 934-943]</h4>
             <table>
                 <tr>
                     <th>Dönem</th>
@@ -179,26 +226,84 @@
                 <tr>
                     <td>Duyusal Motor</td>
                     <td>0-2</td>
-                    <td>Nesne sürekliliği kazanılır. Reflekslerden amaçlı davranışa geçilir.</td>
+                    [cite_start]<td>Nesne sürekliliği kazanılır[cite: 949].</td>
                 </tr>
                 <tr>
                     <td>İşlem Öncesi</td>
                     <td>2-7</td>
-                    <td>Benmerkezcilik, sembolik oyun, tek yönlü düşünme. Korunum henüz kazanılmamıştır.</td>
+                    [cite_start]<td>Benmerkezcilik, sembolik oyun[cite: 976, 968].</td>
                 </tr>
                 <tr>
                     <td>Somut İşlemler</td>
                     <td>7-11</td>
-                    <td>Mantıksal düşünme başlar, korunum kazanılır, çok yönlü sınıflama yapılır.</td>
+                    [cite_start]<td>Mantıksal düşünme başlar, korunum kazanılır[cite: 1015, 1024].</td>
                 </tr>
                 <tr>
                     <td>Soyut İşlemler</td>
                     <td>11+</td>
-                    <td>Soyut düşünme, hipotez kurma, göreceli düşünme, ergen benmerkezciliği.</td>
+                    [cite_start]<td>Soyut düşünme, hipotez kurma, göreceli düşünme[cite: 1029].</td>
                 </tr>
             </table>
 
             <h3>B. Vygotsky'nin Sosyo-Kültürel Kuramı</h3>
-            <p>Bilişsel gelişim sosyal etkileşimle başlar. Dil ve kültür çok önemlidir.</p>
+            [cite_start]<p>Bilişsel gelişim sosyal etkileşimle başlar[cite: 1069].</p>
             <ul>
-                <li><strong>Yakınsak Gelişim Alanı (ZPD):</strong> Çocuğun tek başına yapamadığı ama bir yetişkin desteğiyle yapabildiği aralıktır.
+                [cite_start]<li><strong>Yakınsak Gelişim Alanı (ZPD):</strong> Çocuğun tek başına yapamadığı ama destekle yapabildiği aralıktır[cite: 1082].</li>
+                [cite_start]<li><strong>Bilişsel Destek (Scaffolding):</strong> Öğrenene verilen desteğin zamanla azaltılmasıdır[cite: 1089].</li>
+            </ul>
+        </div>
+
+        <div id="kisilik" class="konu-blogu" style="border-left-color: #e67e22;">
+            <h2>4. Kişilik ve Sosyal Gelişim</h2>
+            
+            <h3>A. Freud'un Psikanalitik Kuramı</h3>
+            <div class="definition-box">
+                <strong>Kişilik Yapısı:</strong><br>
+                [cite_start]<strong>İD:</strong> Haz ilkesi, ilkel dürtüler[cite: 756].<br>
+                [cite_start]<strong>EGO:</strong> Gerçeklik ilkesi, dengeleyici[cite: 758].<br>
+                [cite_start]<strong>SÜPEREGO:</strong> Vicdan, ahlak, toplumsal değerler[cite: 761].
+            </div>
+            [cite_start]<p><strong>Psikoseksüel Dönemler:</strong> Oral, Anal, Fallik, Gizil (Latans), Genital[cite: 803].</p>
+
+            <h3>B. [cite_start]Erikson'un Psikososyal Gelişim Kuramı [cite: 846]</h3>
+            <ul>
+                <li><strong>Güvene karşı Güvensizlik (0-1 yaş):</strong> Temel ihtiyaçların karşılanması.</li>
+                <li><strong>Özerkliğe karşı Kuşku/Utanç (1-3 yaş):</strong> Bağımsız hareket etme.</li>
+                <li><strong>Girişimciliğe karşı Suçluluk (3-6 yaş):</strong> Merak ve keşfetme.</li>
+                <li><strong>Çalışkanlığa karşı Aşağılık Duygusu (6-12 yaş):</strong> Başarı hissi.</li>
+                <li><strong>Kimlik Kazanmaya karşı Rol Karmaşası (12-18 yaş):</strong> "Ben kimim?" sorusu.</li>
+            </ul>
+        </div>
+
+        <div id="ahlak" class="konu-blogu" style="border-left-color: #27ae60;">
+            <h2>5. Ahlak Gelişimi (Kohlberg)</h2>
+            [cite_start]<p>Ahlak gelişimi, bireyin doğru ve yanlışa karar verme sürecidir[cite: 94]. [cite_start]Heinz ikilemi ile incelenmiştir[cite: 96].</p>
+            
+            [cite_start]<h3>Gelişim Evreleri [cite: 106]</h3>
+            <ul>
+                <li><strong>1. Gelenek Öncesi Düzey:</strong> Otoriteye uyma, cezadan kaçma, saf çıkar ilişkisi.</li>
+                <li><strong>2. Geleneksel Düzey:</strong> "İyi çocuk" olma, kanun ve düzene uyma.</li>
+                <li><strong>3. Gelenek Sonrası Düzey:</strong> Sosyal sözleşme, evrensel ahlak ilkeleri (adalet, insan hakları).</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Eğitim Psikolojisi Ders Özeti - 2025</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            var nav = document.getElementById("navLinks");
+            // 'active' sınıfını ekle veya çıkar
+            if (nav.classList.contains("active")) {
+                nav.classList.remove("active");
+            } else {
+                nav.classList.add("active");
+            }
+        }
+    </script>
+
+</body>
+</html>
