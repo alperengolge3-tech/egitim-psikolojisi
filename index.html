@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eğitim Psikolojisi - Ders Notları</title>
+    <style>
+        :root {
+            --primary: #3498db; /* Mavi ton */
+            --secondary: #2c3e50; /* Koyu Lacivert */
+            --accent: #e74c3c; /* Vurgu Kırmızısı */
+            --light: #ecf0f1;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* Header ve Navigasyon */
+        header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        header h1 { margin: 0; font-size: 2.5rem; }
+        header p { font-size: 1.1rem; opacity: 0.8; }
+        
+        nav {
+            background-color: #34495e;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        nav a:hover { background-color: var(--primary); }
+
+        /* İçerik Alanı */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .konu-blogu {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--primary);
+        }
+        
+        h2 { color: var(--secondary); border-bottom: 2px solid var(--light); padding-bottom: 10px; }
+        h3 { color: var(--primary); margin-top: 25px; }
+        
+        /* Özellikli Kutular */
+        .definition-box {
+            background-color: #e8f6f3;
+            border-left: 4px solid #1abc9c;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        .important-box {
+            background-color: #fdedec;
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        /* Tablo Tasarımı */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th { background-color: var(--secondary); color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--secondary);
+            color: white;
+            margin-top: 50px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav a { display: block; border-bottom: 1px solid #46637f; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>EĞİTİM PSİKOLOJİSİ</h1>
+        <p>Gelişim, Öğrenme Kuramları ve Eğitim Süreçleri</p>
+    </header>
+
+    <nav>
+        <a href="#giris">Giriş & Yöntem</a>
+        <a href="#fiziksel">Fiziksel Gelişim</a>
+        <a href="#bilissel">Bilişsel (Piaget/Vygotsky)</a>
+        <a href="#kisilik">Kişilik (Freud/Erikson)</a>
+        <a href="#ahlak">Ahlak (Kohlberg)</a>
+    </nav>
+
+    <div class="container">
+
+        <div id="giris" class="konu-blogu">
+            <h2>1. Eğitim Psikolojisine Giriş</h2>
+            <p>Eğitim psikolojisi, öğrencileri ve öğrenme ortamlarını anlamlandırma sürecine odaklanan bir çalışma alanıdır.</p>
+            
+            <div class="definition-box">
+                <strong>Psikolojinin Amaçları:</strong> Betimleme, Açıklama, Yordama (Tahmin) ve Kontrol.
+            </div>
+
+            <h3>Bilgi Toplama Yöntemleri</h3>
+            <ul>
+                <li><strong>Betimsel Yöntemler:</strong> Gözlem (Doğal/Sistematik), Görüşme, Testler, Anketler, Vaka İncelemesi.</li>
+                <li><strong>Deneysel Yöntemler:</strong> Deney ve kontrol grupları ile neden-sonuç ilişkisi incelenir.</li>
+                <li><strong>Korelasyonel Yöntemler:</strong> İki değişken arasındaki ilişkinin gücünü belirler (Örn: Ders çalışma süresi ile başarı).</li>
+            </ul>
+        </div>
+
+        <div id="fiziksel" class="konu-blogu">
+            <h2>2. Gelişim Temelleri</h2>
+            <p>Gelişim; büyüme, olgunlaşma ve öğrenmenin etkileşimi ile yaşam boyu süren değişimlerdir.</p>
+            
+            <div class="important-box">
+                <strong>Formül:</strong> Gelişim = Büyüme + Olgunlaşma + Öğrenme
+            </div>
+
+            <h3>Temel Kavramlar</h3>
+            <ul>
+                <li><strong>Büyüme:</strong> Fiziksel yapıda görülen nicel (boy, kilo) artışlardır.</li>
+                <li><strong>Olgunlaşma:</strong> Organların kendinden beklenen işi yapabilecek düzeye gelmesidir (Örn: Kasların kalemi tutabilecek güce erişmesi).</li>
+                <li><strong>Öğrenme:</strong> Yaşantı yoluyla davranışta meydana gelen kalıcı izli değişikliktir.</li>
+            </ul>
+        </div>
+
+        <div id="bilissel" class="konu-blogu" style="border-left-color: #9b59b6;">
+            <h2>3. Bilişsel Gelişim (Piaget & Vygotsky)</h2>
+            
+            <h3>A. Jean Piaget'nin Bilişsel Gelişim Kuramı</h3>
+            <p>Çocuklar dünyayı anlamak için pasif alıcılar değil, aktif kaşiflerdir. Temel kavramlar şunlardır:</p>
+            <ul>
+                <li><strong>Şema:</strong> Bilginin yerleştirildiği zihinsel çerçevedir.</li>
+                <li><strong>Özümleme (Asimilasyon):</strong> Yeni bilgiyi var olan şema ile açıklamak (Örn: Kediyi görünce "köpek" demesi).</li>
+                <li><strong>Uyumsama (Akomodasyon):</strong> Mevcut şemayı yeni bilgiye göre değiştirmek.</li>
+            </ul>
+
+            <h4>Piaget'nin Gelişim Dönemleri</h4>
+            <table>
+                <tr>
+                    <th>Dönem</th>
+                    <th>Yaş</th>
+                    <th>Özellikler</th>
+                </tr>
+                <tr>
+                    <td>Duyusal Motor</td>
+                    <td>0-2</td>
+                    <td>Nesne sürekliliği kazanılır. Reflekslerden amaçlı davranışa geçilir.</td>
+                </tr>
+                <tr>
+                    <td>İşlem Öncesi</td>
+                    <td>2-7</td>
+                    <td>Benmerkezcilik, sembolik oyun, tek yönlü düşünme. Korunum henüz kazanılmamıştır.</td>
+                </tr>
+                <tr>
+                    <td>Somut İşlemler</td>
+                    <td>7-11</td>
+                    <td>Mantıksal düşünme başlar, korunum kazanılır, çok yönlü sınıflama yapılır.</td>
+                </tr>
+                <tr>
+                    <td>Soyut İşlemler</td>
+                    <td>11+</td>
+                    <td>Soyut düşünme, hipotez kurma, göreceli düşünme, ergen benmerkezciliği.</td>
+                </tr>
+            </table>
+
+            <h3>B. Vygotsky'nin Sosyo-Kültürel Kuramı</h3>
+            <p>Bilişsel gelişim sosyal etkileşimle başlar. Dil ve kültür çok önemlidir.</p>
+            <ul>
+                <li><strong>Yakınsak Gelişim Alanı (ZPD):</strong> Çocuğun tek başına yapamadığı ama bir yetişkin desteğiyle yapabildiği aralıktır.
